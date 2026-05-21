@@ -58,8 +58,7 @@ func _physics_process(delta: float) -> void:
 
 	for i in range(1, N - 1):
 
-		new_temps[i] = (r*AMBIENTE + temperatures[i-1] + temperatures[i+1])/(
-			2 + r)
+		new_temps[i] = solucao_numerica(i)
 
 	temperatures = new_temps
 
@@ -154,3 +153,6 @@ func populate_demonstration(n:int) -> void:
 	for i in range(1, N -1):
 		temperatures[i] = AMBIENTE;
 	pass
+
+func solucao_numerica(i: int):
+	return (temperatures[i-1] + temperatures[i+1]) / 2
