@@ -12,15 +12,17 @@ extends Control
 @onready var m = sqrt(m2)
 @export var DemonstracaoNum:HBoxContainer = null;
 @export var DemonstracaoAn:HBoxContainer = null;
+@export var ViewSlider:Slider = null;
 @export var INFODISPLAY:Label = null;
+@export var GraphAn:Node = null
+@export var GraphNum:Node = null
 var temperaturas_n = []
 var temperaturas_a = []
 var cells_n;
 var cells_a;
 
 func _ready() -> void:
-
-	m2 = (h*P)/(k*A)
+	ViewSlider.max_value = N
 	# Temperaturas iniciais
 	for i in range(N):
 		if DemonstracaoNum != null:
@@ -72,6 +74,15 @@ func _physics_process(delta: float) -> void:
 	temperaturas_n = new_temps_n
 	temperaturas_a = new_temps_a
 
+	if GraphAn != null:
+		GraphAn.max_value = BASEQUENTE
+		GraphAn.temperatures = temperaturas_a
+		GraphAn.queue_redraw()
+	if GraphNum != null:
+		GraphNum.max_value = BASEQUENTE
+		GraphNum.temperatures = temperaturas_n
+		GraphNum.queue_redraw()
+
 	update_visuals()
 
 
@@ -106,7 +117,7 @@ func update_visuals():
 
 
 func _on_editor_update_values(values: Array) -> void:
-	print(values[3])
+
 	for i in values.size():
 		if not values[i] <= 0:
 			match i:
@@ -127,12 +138,11 @@ func _on_editor_update_values(values: Array) -> void:
 				7:
 					A = values[7]
 
+	ViewSlider.max_value = N
 
 	m2 = (h*P)/(k*A)
 	m = sqrt(m2)
 	
-
-	print(N)
 
 	INFODISPLAY.text = ("Base Quente: " + str(BASEQUENTE) + "\n" +
 	"Ambiente: " + str(AMBIENTE) + "\n" +
@@ -155,20 +165,29 @@ func populate_demonstration(n:int) -> void:
 	
 	for i in DemonstracaoNum.get_children():
 		i.free();
+	for i in DemonstracaoAn.get_children():
+		i.free();
 
 	temperaturas_n = []
+	temperaturas_a = []
 	
 	for i in range(n):
-		var new_cell = ColorRect.new()
-		new_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL;
 		if DemonstracaoNum != null:
+			var new_cell = ColorRect.new()
+			new_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL;
 			DemonstracaoNum.add_child(new_cell);
+			temperaturas_n.append(AMBIENTE)
+		if DemonstracaoAn !=null:
+			var new_cell = ColorRect.new()
+			new_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL;
+			DemonstracaoAn.add_child(new_cell);
+			temperaturas_a.append(AMBIENTE)
 
-		temperaturas_n.append(AMBIENTE)
-
+		
+		
 	if DemonstracaoNum != null:
 		cells_n = DemonstracaoNum.get_children()
-	if DemonstracaoNum != null:
+	if DemonstracaoAn != null:
 		cells_a = DemonstracaoAn.get_children()
 	# Base quente
 	temperaturas_n[0] = BASEQUENTE
@@ -176,6 +195,7 @@ func populate_demonstration(n:int) -> void:
 
 	for i in range(1, N -1):
 		temperaturas_n[i] = AMBIENTE;
+		temperaturas_a[i] = AMBIENTE;
 	pass
 
 func solucao_numerica(i: int):
