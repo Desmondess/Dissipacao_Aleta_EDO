@@ -16,6 +16,8 @@ extends Control
 @export var INFODISPLAY:Label = null;
 @export var GraphAn:Node = null
 @export var GraphNum:Node = null
+@export var TempAn:Label = null
+@export var TempNum:Label = null
 var temperaturas_n = []
 var temperaturas_a = []
 var cells_n;
@@ -75,15 +77,21 @@ func _physics_process(delta: float) -> void:
 	temperaturas_a = new_temps_a
 
 	if GraphAn != null:
-		GraphAn.max_value = BASEQUENTE
+		GraphAn.t_max = BASEQUENTE
+		GraphAn.t_min = AMBIENTE
 		GraphAn.temperatures = temperaturas_a
 		GraphAn.queue_redraw()
 	if GraphNum != null:
-		GraphNum.max_value = BASEQUENTE
+		GraphNum.t_max = BASEQUENTE
+		GraphNum.t_min = AMBIENTE
 		GraphNum.temperatures = temperaturas_n
 		GraphNum.queue_redraw()
 
+	TempAn.text = str(temperaturas_a[ViewSlider.value-1])
+	TempNum.text = str(temperaturas_n[ViewSlider.value-1])
+
 	update_visuals()
+
 
 
 func update_visuals():

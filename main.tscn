@@ -7,7 +7,7 @@
 [node name="main" type="Node2D" unique_id=773811248]
 metadata/_edit_horizontal_guides_ = [-177.0]
 
-[node name="Control" type="Control" parent="." unique_id=1264180145 node_paths=PackedStringArray("DemonstracaoNum", "DemonstracaoAn", "ViewSlider", "INFODISPLAY", "GraphAn", "GraphNum")]
+[node name="Control" type="Control" parent="." unique_id=1264180145 node_paths=PackedStringArray("DemonstracaoNum", "DemonstracaoAn", "ViewSlider", "INFODISPLAY", "GraphAn", "GraphNum", "TempAn", "TempNum")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 75.0
@@ -17,12 +17,14 @@ size_flags_vertical = 3
 script = ExtResource("1_ig7tw")
 N = 50
 L = 2.0
-DemonstracaoNum = NodePath("Tela/Display/DemonstracaoNum")
-DemonstracaoAn = NodePath("Tela/Display/DemonstracaoAn")
-ViewSlider = NodePath("Tela/Display/HBoxContainer/VBoxContainer/HSlider")
+DemonstracaoNum = NodePath("Tela/Display/HBoxContainer2/DemonstracaoNum")
+DemonstracaoAn = NodePath("Tela/Display/HBoxContainer2/DemonstracaoAn")
+ViewSlider = NodePath("Tela/Display/HBoxContainer2/HSlider")
 INFODISPLAY = NodePath("Tela/Editor/InfoDisplay")
-GraphAn = NodePath("Tela/Display/HBoxContainer/VBoxContainer/HBoxContainer/graficoAn")
-GraphNum = NodePath("Tela/Display/HBoxContainer/VBoxContainer/HBoxContainer/graficoNum")
+GraphAn = NodePath("Tela/Display/HBoxContainer/VBoxContainer/Graficos/graficoAn")
+GraphNum = NodePath("Tela/Display/HBoxContainer/VBoxContainer/Graficos/graficoNum")
+TempAn = NodePath("Tela/Display/HBoxContainer/VBoxContainer/SliderTemps/TempAn")
+TempNum = NodePath("Tela/Display/HBoxContainer/VBoxContainer/SliderTemps/TempNum")
 
 [node name="Tela" type="HBoxContainer" parent="Control" unique_id=2127065187]
 layout_mode = 0
@@ -43,54 +45,61 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HSlider" type="HSlider" parent="Control/Tela/Display/HBoxContainer/VBoxContainer" unique_id=239789826]
+[node name="Graficos" type="HBoxContainer" parent="Control/Tela/Display/HBoxContainer/VBoxContainer" unique_id=1820672917]
 layout_mode = 2
-size_flags_vertical = 2
-max_value = 30.0
+size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="Control/Tela/Display/HBoxContainer/VBoxContainer" unique_id=1347635031]
+[node name="graficoAn" type="Control" parent="Control/Tela/Display/HBoxContainer/VBoxContainer/Graficos" unique_id=387519238]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 11.2
+script = ExtResource("2_h2yge")
+
+[node name="graficoNum" type="Control" parent="Control/Tela/Display/HBoxContainer/VBoxContainer/Graficos" unique_id=1513559466]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 11.2
+script = ExtResource("2_h2yge")
+
+[node name="SliderTemps" type="HBoxContainer" parent="Control/Tela/Display/HBoxContainer/VBoxContainer" unique_id=1654382800]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TempAn" type="Label" parent="Control/Tela/Display/HBoxContainer/VBoxContainer/SliderTemps" unique_id=1347635031]
+layout_mode = 2
+size_flags_horizontal = 6
 text = "123"
 
-[node name="Label2" type="Label" parent="Control/Tela/Display/HBoxContainer/VBoxContainer" unique_id=557273095]
+[node name="TempNum" type="Label" parent="Control/Tela/Display/HBoxContainer/VBoxContainer/SliderTemps" unique_id=557273095]
 layout_mode = 2
+size_flags_horizontal = 6
 text = "56"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/Tela/Display/HBoxContainer/VBoxContainer" unique_id=1820672917]
+[node name="HBoxContainer2" type="VBoxContainer" parent="Control/Tela/Display" unique_id=615611860]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="graficoAn" type="Control" parent="Control/Tela/Display/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=387519238]
+[node name="HSlider" type="HSlider" parent="Control/Tela/Display/HBoxContainer2" unique_id=239789826]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-size_flags_stretch_ratio = 11.2
-script = ExtResource("2_h2yge")
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.5
+min_value = 1.0
+max_value = 30.0
+value = 1.0
 
-[node name="graficoNum" type="Control" parent="Control/Tela/Display/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1513559466]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-size_flags_stretch_ratio = 11.2
-script = ExtResource("2_h2yge")
-
-[node name="DemonstracaoNum" type="HBoxContainer" parent="Control/Tela/Display" unique_id=1798453360]
+[node name="DemonstracaoNum" type="HBoxContainer" parent="Control/Tela/Display/HBoxContainer2" unique_id=1798453360]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_vertical = 6
-size_flags_stretch_ratio = 0.7
 theme_override_constants/separation = 0
 
-[node name="DemonstracaoAn" type="HBoxContainer" parent="Control/Tela/Display" unique_id=821657176]
+[node name="DemonstracaoAn" type="HBoxContainer" parent="Control/Tela/Display/HBoxContainer2" unique_id=821657176]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_vertical = 6
-size_flags_stretch_ratio = 0.7
 theme_override_constants/separation = 0
-
-[node name="ColorRect" type="ColorRect" parent="Control/Tela/Display" unique_id=1351885834]
-layout_mode = 2
-color = Color(0, 0, 0, 1)
 
 [node name="Editor" type="VBoxContainer" parent="Control/Tela" unique_id=1189700365]
 layout_mode = 2
