@@ -210,5 +210,5 @@ func solucao_numerica(i: int):
 	return (temperaturas_n[i-1] + temperaturas_n[i+1]) / 2
 	
 func solucao_analitica(i:int) -> float:
-	var dx = L/N
-	return BASEQUENTE + ((AMBIENTE - BASEQUENTE)/L)*dx*i
+	var dx = L/(N)
+	return BASEQUENTE + ((AMBIENTE - BASEQUENTE)/L)*dx*(i+.5)

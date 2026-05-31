@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="DistribuicaoDisipador"
+run/main_scene="uid://b1auavceus76k"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
